@@ -6,6 +6,8 @@ function setup() {
   noStroke();
   colorMode(RGB, 1);
   linearRGB(true);
+  // Match the original tracer: collect emission on path hits, not weighted light samples.
+  sampleEmitter(false);
   samplesPerFrame(4);
   maxBounces(scene.max_bounces);
 

@@ -1,0 +1,11 @@
+---
+permalink: /examples/scenes/index.html
+layout: null
+---
+
+<!-- Sorry this is a total hack I will fix this later too -->
+<!-- GitHub Pages doesn't provide directory listings like a local web server. -->
+{% for file in site.static_files %} {% if file.path contains '/examples/scenes/'
+and file.extname == '.js' and file.name != 'main.js' %}
+<a href="{{ file.name | escape }}">{{ file.name | escape }}</a>
+{% endif %} {% endfor %}
