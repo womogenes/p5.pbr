@@ -1,8 +1,8 @@
 [warning: vibe-slopped repo]
 
-# p5.js raytracing
+# p5.pbr
 
-I've been wanting to make a small p5.js addon that renders 3d scenes with raytracing (pathtracing). The goal is you can do something like this:
+This is a small p5.js addon to do physically based rendering for 3D scenes. The goal is for you to be able to do something like this:
 
 ```js
 function setup() {
@@ -10,13 +10,10 @@ function setup() {
   pixelDensity(1);
   noStroke();
 
-  // noSmooth();
   samplesPerFrame(16);
 
   camera(0, -500, 2e3, 0, 0, 0, 0, 1, 0);
   perspective(radians(40), width / height, 1, 1e4);
-
-  // saveMP4('spheres', (5 * 2) / 3);
 }
 
 function draw() {
@@ -67,4 +64,30 @@ And it will render:
 
 ![](gallery/spheres.png)
 
-This is my attempt at vibe-coding something like this in an evening. Hopefully I will clean it up later and make it look nice.
+## Usage
+
+Load `lib/p5.pbr.js` after `p5[.min].js`:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/p5@2.4.0/lib/p5.min.js"></script>
+<script src="lib/p5.pbr.js"></script>
+<script src="sketch.js"></script>
+```
+
+The addon uses WebGL by default. Add `?gpu` to the page URL to try WebGPU (more customization to come)
+
+We also have an optional `lib/p5.mp4.js` for recording animations. If you'd like to use it, include
+
+```html
+<script src="lib/p5.mp4.js">
+```
+
+and this line at the end of your `setup()` function:
+
+```js
+saveMP4('<filename>', <duration_sec>);
+```
+
+Animations are by default 60 FPS.
+
+[to explain: camera stuff. orbitcam renders 1 frame while camera moves.]

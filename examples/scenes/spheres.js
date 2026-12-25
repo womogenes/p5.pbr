@@ -1,5 +1,5 @@
 function setup() {
-  createCanvas(1280, 1280, RAYTRACE);
+  createCanvas(600, 600, RAYTRACE);
   pixelDensity(1);
   noStroke();
 
@@ -51,6 +51,4 @@ function draw() {
   fill(102, 108, 219);
   sphere(165);
   pop();
-
-  noLoop();
 }
