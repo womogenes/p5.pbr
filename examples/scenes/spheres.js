@@ -22,7 +22,7 @@ function draw() {
   push();
   translate(0, -5550, 0);
   emissiveMaterial(255);
-  emissionStrength(1.25);
+  emissiveStrength(1.25);
   cylinder(11000, 10);
   pop();
 

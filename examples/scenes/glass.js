@@ -47,11 +47,11 @@ function draw() {
 
   push();
   emissiveMaterial(255);
-  emissionStrength(5);
+  emissiveStrength(5);
   panel(0, -163, -65, 215, 3, 140, 255, cam.eyeY > -165);
 
   // A straight line across the back makes the refraction easy to see.
-  emissionStrength(1.5);
+  emissiveStrength(1.5);
   panel(0, 50, -268, 480, 8, 2, 255, cam.eyeZ > -270);
   pop();
 

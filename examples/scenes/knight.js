@@ -40,8 +40,9 @@ function draw() {
     if (m !== previous) {
       fill(...m.color);
       emissiveMaterial(...m.emit_color);
-      specularMaterial(...m.spec_color);
-      specularProbability(m.specular_prob);
+      specularColor(...m.spec_color);
+      // The source material mixes toward the mirror by smoothness on specular hits.
+      metallic(m.specular_prob * m.smoothness);
       roughness(1 - m.smoothness);
       cameraVisible(!hidden[obj.material]);
       previous = m;

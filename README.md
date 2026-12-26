@@ -91,3 +91,18 @@ saveMP4('<filename>', <duration_sec>);
 Animations are by default 60 FPS.
 
 [to explain: camera stuff. orbitcam renders 1 frame while camera moves.]
+
+### API
+
+Materials are set with commands akin to `fill` and `stroke`.
+
+```js
+fill(r, g, b); // ------------- base color / albedo
+metallic(s); // --------------- probability of specular reflection
+roughness(s); // -------------- if diffuse, lerp amt from specular to diffuse
+grain(amt, size); // ---------- "procedural surface variation"
+glass(ior, density); // ------- refraction index + internal cloudiness
+specularMaterial(r, g, b); // - color of specular reflection
+emissiveMaterial(r, g, b); // - emissive color
+emissionStrength(n); // ------- multiplier to above
+```

@@ -71,7 +71,7 @@ function planet([path, radius, color, moon, glow]) {
   orbit(path);
   if (glow) {
     emissiveMaterial(color);
-    emissionStrength(glow);
+    emissiveStrength(glow);
   }
   body(radius, color);
   if (moon) planet(moon);
@@ -93,7 +93,7 @@ function draw() {
   push();
   fill(0);
   emissiveMaterial(255, 195, 89);
-  emissionStrength(1000);
+  emissiveStrength(1000);
   sphere(sunRadius);
   pop();
 
